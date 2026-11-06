@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>じゃんけん2 結果</title>
+</head>
+<body>
+    <h1>じゃんけんの結果</h1>
+
+    <p>あなたの手は <%= your %> です。</p>
+    <p>コンピュータは <%= cpu %> です。</p>
+    <h2>判定：<%= judgement %></h2>
+
+    <p>現在 <%= total %> 試合中 <%= win %> 勝しています。</p>
+
+    <hr>
+
+    <form action="/janken2" method="get">
+        <p>次は何を出す？</p>
+
+        <input type="radio" id="gu" name="hand"
+               value="グー" required>
+        <label for="gu">グー</label>
+
+        <input type="radio" id="choki" name="hand"
+               value="チョキ">
+        <label for="choki">チョキ</label>
+
+        <input type="radio" id="pa" name="hand"
+               value="パー">
+        <label for="pa">パー</label>
+
+        <input type="hidden" name="win" value="<%= win %>">
+        <input type="hidden" name="total" value="<%= total %>">
+
+        <p>
+            <input type="submit" value="もう一度じゃんけん">
+        </p>
+    </form>
+</body>
+</html>
