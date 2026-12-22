@@ -2,7 +2,7 @@
 
 ## データ構造
 
-### エージェント(agent)
+### エージェント(weapon)
 
 |項目|変数名|型|例|
 |-|-|-|-|
@@ -80,7 +80,7 @@ dmg3_range:"30-50m", dmg3:"124/31/26",}
 |特徴|feature|文字列|Aワインや，Bバックなど，見落としがちなオフアングルが多い．|
 |ギミック|gimmick|文字列|サイト内には開閉式ドアがありプレイヤーが操作できる．開閉音などの情報が重要となる．|
 |舞台|location|文字列|イタリア|
-|おすすめエージェント|agents|文字列|(検討中)|
+|おすすめエージェント|weapons|文字列|(検討中)|
 |実装時期|release|文字列|2020-06|
 |サイト|sites|文字列|A,B|
 
@@ -88,45 +88,105 @@ dmg3_range:"30-50m", dmg3:"124/31/26",}
 
 ※ギミックを持たないマップは，gimmick を空文字（""）とする．
 
-※agents は，エージェントのデータが揃った後に形式を決定する（現在は仮）．
+※weapons は，エージェントのデータが揃った後に形式を決定する（現在は仮）．
 
 ```javascript
 {id:1,name:"アセント",
 feature:"Aワインや，Bバックなど，見落としがちなオフアングルが多い．",
 gimmick:"サイト内には開閉式ドアがありプレイヤーが操作できる．開閉音などの情報が重要となる．",
 location:"イタリア",
-agents:"(検討中)",
+weapons:"(検討中)",
 release:"2020-06",
 sites:"A,B",}
 ```
 ## ページ遷移
 
-### エージェント(agent)
+### エージェント(weapon)
 
-エージェントのページ遷移を以下に示す．武器・マップも同じ構造で，/agent をそれぞれ /weapon，/map に置き換えたものとなる．
+エージェントのページ遷移を以下に示す．武器・マップも同じ構造で，/weapon をそれぞれ /weapon，/map に置き換えたものとなる．
 
 ```mermaid
 stateDiagram-v2
- state "/agent/:number" as detail
- state "/agent/edit/:number" as edit
- state "/agent/update/:number" as update
- state "/agent/create" as create
- state "/public/agent_new.html" as new_form
- state "POST /agent" as create_post
- state "/agent/delete/:number" as delete
+ state "/weapon/:number" as detail
+ state "/weapon/edit/:number" as edit
+ state "/weapon/update/:number" as update
+ state "/weapon/create" as create
+ state "/public/weapon_new.html" as new_form
+ state "POST /weapon" as create_post
+ state "/weapon/delete/:number" as delete
 
-    [*] --> /agent
-    /agent --> detail:エージェント名をクリック
+    [*] --> /weapon
+    /weapon --> detail:エージェント名をクリック
     detail --> edit:「編集」をクリック
     edit --> update:「更新」をクリック
-    update --> /agent: リダイレクト
+    update --> /weapon: リダイレクト
 
-    /agent --> create:「追加」をクリック
+    /weapon --> create:「追加」をクリック
     create --> new_form:リダイレクト
     new_form --> create_post:「登録」を押してフォームを送信(POST)
-    create_post --> /agent:リダイレクト
+    create_post --> /weapon:リダイレクト
 
     detail --> delete:「削除」をクリック
-    delete --> /agent:リダイレクト
+    delete --> /weapon:リダイレクト
+
+```
+
+### 武器(weapon)
+
+武器のページ遷移を以下に示す．エージェントと同じ構造である．
+
+```mermaid
+stateDiagram-v2
+ state "/weapon/:number" as detail
+ state "/weapon/edit/:number" as edit
+ state "/weapon/update/:number" as update
+ state "/weapon/create" as create
+ state "/public/weapon_new.html" as new_form
+ state "POST /weapon" as create_post
+ state "/weapon/delete/:number" as delete
+
+    [*] --> /weapon
+    /weapon --> detail:武器名をクリック
+    detail --> edit:「編集」をクリック
+    edit --> update:「更新」をクリック
+    update --> /weapon: リダイレクト
+
+    /weapon --> create:「追加」をクリック
+    create --> new_form:リダイレクト
+    new_form --> create_post:「登録」を押してフォームを送信(POST)
+    create_post --> /weapon:リダイレクト
+
+    detail --> delete:「削除」をクリック
+    delete --> /weapon:リダイレクト
+
+```
+
+### マップ(map)
+
+マップのページ遷移を以下に示す．エージェントと同じ構造である．
+
+```mermaid
+stateDiagram-v2
+ state "/map/:number" as detail
+ state "/map/edit/:number" as edit
+ state "/map/update/:number" as update
+ state "/map/create" as create
+ state "/public/map_new.html" as new_form
+ state "POST /map" as create_post
+ state "/map/delete/:number" as delete
+
+    [*] --> /map
+    /map --> detail:マップ名をクリック
+    detail --> edit:「編集」をクリック
+    edit --> update:「更新」をクリック
+    update --> /map: リダイレクト
+
+    /map --> create:「追加」をクリック
+    create --> new_form:リダイレクト
+    new_form --> create_post:「登録」を押してフォームを送信(POST)
+    create_post --> /map:リダイレクト
+
+    detail --> delete:「削除」をクリック
+    delete --> /map:リダイレクト
 
 ```
