@@ -86,12 +86,47 @@ dmg3_range:"30-50m", dmg3:"124/31/26",}
 
 ※sites はサイト名を半角カンマ（,）区切りで記述する．
 
+※ギミックを持たないマップは，gimmick を空文字（""）とする．
+
+※agents は，エージェントのデータが揃った後に形式を決定する（現在は仮）．
+
 ```javascript
 {id:1,name:"アセント",
 feature:"Aワインや，Bバックなど，見落としがちなオフアングルが多い．",
-gimmick:"サイト内には開閉式のドアがありプレイヤーが操作できる．開閉音などの情報が重要となる．"
+gimmick:"サイト内には開閉式ドアがありプレイヤーが操作できる．開閉音などの情報が重要となる．",
 location:"イタリア",
 agents:"(検討中)",
 release:"2020-06",
 sites:"A,B",}
+```
+## ページ遷移
+
+### エージェント(agent)
+
+エージェントのページ遷移を以下に示す．武器・マップも同じ構造で，/agent をそれぞれ /weapon，/map に置き換えたものとなる．
+
+```mermaid
+stateDiagram-v2
+ state "/agent/:number" as detail
+ state "/agent/edit/:number" as edit
+ state "/agent/update/:number" as update
+ state "/agent/create" as create
+ state "/public/agent_new.html" as new_form
+ state "POST /agent" as create_post
+ state "/agent/delete/:number" as delete
+
+    [*] --> /agent
+    /agent --> detail:エージェント名をクリック
+    detail --> edit:「編集」をクリック
+    edit --> update:「更新」をクリック
+    update --> /agent: リダイレクト
+
+    /agent --> create:「追加」をクリック
+    create --> new_form:リダイレクト
+    new_form --> create_post:「登録」を押してフォームを送信(POST)
+    create_post --> /agent:リダイレクト
+
+    detail --> delete:「削除」をクリック
+    delete --> /agent:リダイレクト
+
 ```
