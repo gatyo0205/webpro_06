@@ -19,6 +19,8 @@
     <tr><td>Xアビリティ</td><td><%= data.x_name %>：<%= data.x_desc %></td></tr>
     <% if( data.passive_name != "" ) { %>
   <tr><td>パッシブ</td><td><%= data.passive_name %>：<%= data.passive_desc %></td></tr>
+<% } else { %>
+  <tr><td>パッシブ</td><td>なし</td></tr>
 <% } %>
     <tr><td>実装時期</td><td><%= data.release %></td></tr>
  </table> 

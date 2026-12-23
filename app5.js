@@ -73,11 +73,10 @@ app.get("/agent", (req, res) => {
   res.render('agent', {data: agent} );
 });
 
-
-
-
-
-
+// Create_VALORANT（VALORANT新規登録フォームへ）
+app.get("/agent/create", (req, res) => {
+  res.redirect('/public/agent_new.html');
+});
 
 //Read_VALORANT(詳細表示_VALORANT)
 app.get("/agent/:number", (req, res) => {
@@ -122,6 +121,34 @@ app.post("/keiyo2", (req, res) => {
   station2.push( { id: id, code: code, name: name, change: change, passengers: passengers, distance: distance } );
   console.log( station2 );
   res.render('keiyo2', {data: station2} );
+});
+
+// Create_VALORANT（登録処理）
+app.post("/agent", (req, res) => {
+  const id = agent.length + 1;
+  const name = req.body.name;
+  const feature = req.body.feature;
+  const role = req.body.role;
+  const country = req.body.country;
+  const c_name = req.body.c_name;
+  const c_desc = req.body.c_desc;
+  const q_name = req.body.q_name;
+  const q_desc = req.body.q_desc;
+  const e_name = req.body.e_name;
+  const e_desc = req.body.e_desc;
+  const x_name = req.body.x_name;
+  const x_desc = req.body.x_desc;
+  const passive_name = req.body.passive_name;
+  const passive_desc = req.body.passive_desc;
+  const release = req.body.release;
+  agent.push( 
+    { id: id, name: name, feature: feature, role: role, country: country, 
+      c_name: c_name, c_desc: c_desc, q_name: q_name, q_desc: q_desc, e_name: e_name, e_desc: e_desc, x_name: x_name, x_desc: x_desc,
+      passive_name: passive_name, passive_desc: passive_desc,
+      release: release,
+  } );
+  console.log( agent );
+  res.redirect('/agent');
 });
 
 // Edit（編集フォーム）
