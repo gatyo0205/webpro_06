@@ -73,6 +73,20 @@ app.get("/agent", (req, res) => {
   res.render('agent', {data: agent} );
 });
 
+
+
+
+
+
+
+//Read_VALORANT(詳細表示_VALORANT)
+app.get("/agent/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = agent[ number ];
+  res.render('agent_detail', {id: number, data: detail} );
+});
+
 // Create（新規登録フォームへ）
 // ※ /keiyo2/:number より前に書くこと（逆にすると "create" が番号扱いされる）
 app.get("/keiyo2/create", (req, res) => {
