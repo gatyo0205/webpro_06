@@ -74,6 +74,31 @@ dmg3_range:"", dmg3:"",
 },
 ];
 
+//データ列(VALORANT_MAP)
+let map = [
+{id:1,name:"アセント",
+feature:"Aワインや，Bバックなど，見落としがちなオフアングルが多い．",
+gimmick:"サイト内には開閉式ドアがありプレイヤーが操作できる．開閉音などの情報が重要となる．",
+location:"イタリア",
+agents:"ジェット，ソーヴァ，オーメン，サイファーなど",
+release:"2020-06",
+sites:"A,B",},
+{id:2,name:"ヘイブン",
+feature:"ロングやオフアングルが多く，スナイパー系の武器の活躍が期待できる",
+gimmick:"ミッドとガレージを繋ぐ「ミッドドア」には耐久力400の破壊可能なパネルが存在する．破壊されるまで銃弾を遮断する．",
+location:"ブータン",
+agents:"ジェット，ソーヴァ，オーメン，サイファー，ブリーチなど",
+release:"2020-06",
+sites:"A,B,C",},
+{id:3,name:"パール",
+feature:"コンパクトなミッドエリアと，A・B両サイドの長い回廊を持つ2サイト構成マップ．ミッドからアート周辺の射線管理が勝敗を分ける．",
+gimmick:"",
+location:"ポルトガル",
+agents:"ジェット，ソーヴァ，ヴァイパー，サイファーなど",
+release:"2022-06",
+sites:"A,B",},
+];
+
 // 一覧
 app.get("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
@@ -92,6 +117,12 @@ app.get("/weapon", (req, res) => {
   res.render('weapon', {data: weapon} );
 });
 
+//一覧(VALORANT_MAP)
+app.get("/map", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('map', {data: map} );
+});
+
 // Create_VALORANT_AGENT（VALORANT_エージェント新規登録フォームへ）
 app.get("/agent/create", (req, res) => {
   res.redirect('/public/agent_new.html');
@@ -100,6 +131,11 @@ app.get("/agent/create", (req, res) => {
 // Create_VALORANT_WEAPON（VALORANT_武器新規登録フォームへ）
 app.get("/weapon/create", (req, res) => {
   res.redirect('/public/weapon_new.html');
+});
+
+// Create_VALORANT_MAP（VALORANT_マップ新規登録フォームへ）
+app.get("/map/create", (req, res) => {
+  res.redirect('/public/map_new.html');
 });
 
 //Read_VALORANT_AGENT(詳細表示_VALORANT_エージェント)
@@ -116,6 +152,14 @@ app.get("/weapon/:number", (req, res) => {
   const number = req.params.number;
   const detail = weapon[ number ];
   res.render('weapon_detail', {id: number, data: detail} );
+});
+
+//Read_VALORANT_MAP(詳細表示_VALORANT_マップ)
+app.get("/map/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = map[ number ];
+  res.render('map_detail', {id: number, data: detail} );
 });
 
 // Create（新規登録フォームへ）
