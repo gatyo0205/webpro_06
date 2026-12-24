@@ -286,7 +286,7 @@ app.post("/weapon/update/:number", (req, res) => {
   res.redirect('/weapon' );
 });
 
-//Delete(VALORANT)
+//Delete_AGENT(VALORANT_エージェント)
 app.get("/agent/delete/:number", (req, res) => {
   // 本来は削除の確認ページを表示する
   // 本来は削除する番号が存在するか厳重にチェックする
@@ -295,6 +295,14 @@ app.get("/agent/delete/:number", (req, res) => {
   res.redirect('/agent' );
 });
 
+//Delete_WEAPON(VALORANT_武器)
+app.get("/weapon/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  weapon.splice( req.params.number, 1 );
+  res.redirect('/weapon' );
+});
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
