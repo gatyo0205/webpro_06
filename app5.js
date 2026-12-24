@@ -42,7 +42,7 @@ let station2 = [
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
 
-//データ列(VALORANT)
+//データ列(VALORANT_AGENT)
 let agent = [
 { id:1, name:"ジェット", feature:"風の力を操り，素早く敵の不意をつく", role:"デュエリスト", country:"韓国",
   c_name:"クラウドバースト", c_desc:"操縦可能な小型スモークを出す．着弾地点の視界を2.5秒間遮ることができる．",
@@ -61,16 +61,35 @@ let agent = [
 },
 ];
 
+//データ列(VALORANT_WEAPON)
+let weapon = [
+{id:1,name:"ファントム",type:"アサルトライフル",price:2900,feature:"他のプレイヤーから弾道が見えない",usage:"スモークや壁越しに有利に戦えたり，高い射撃精度で弾幕を張るのに適している",
+dmg1_range:"0-15m",  dmg1:"156/39/33",
+dmg2_range:"15-30m", dmg2:"140/35/29",
+dmg3_range:"30-50m", dmg3:"124/31/26",},
+{id:2,name:"ヴァンダル",type:"アサルトライフル",price:2900,feature:"シンプルで扱いやすく，距離減衰がない",usage:"ロングレンジで撃ち合うことに特化したエージェントと相性がいい",
+dmg1_range:"全距離", dmg1:"160/40/34",
+dmg2_range:"", dmg2:"",
+dmg3_range:"", dmg3:"",
+},
+];
+
 // 一覧
 app.get("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('keiyo2', {data: station2} );
 });
 
-//一覧(VALORANT)
+//一覧(VALORANT_AGENT)
 app.get("/agent", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('agent', {data: agent} );
+});
+
+//一覧(VALORANT_WEAPON)
+app.get("/weapon", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('weapon', {data: weapon} );
 });
 
 // Create_VALORANT（VALORANT新規登録フォームへ）
