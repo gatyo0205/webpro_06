@@ -1,0 +1,40 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>名前</td><td><%= data.name %></td></tr>
+    <tr><td>種類</td><td><%= data.type %></td></tr>
+    <tr><td>価格</td><td><%= data.price %></td></tr>
+    <tr><td>特徴</td><td><%= data.feature %></td></tr>
+    <tr><td>おすすめの使い所</td><td><%= data.usage %></td></tr>
+</table>
+
+    <h3>ダメージ</h3>
+<table>
+  <tr><th>距離</th><th>頭</th><th>胴</th><th>脚</th></tr>
+  <% const d1 = data.dmg1.split("/"); %>
+  <tr><td><%= data.dmg1_range %></td><td><%= d1[0] %></td><td><%= d1[1] %></td><td><%= d1[2] %></td></tr>
+
+  <% if( data.dmg2 != "" ) { %>
+  <% const d2 = data.dmg2.split("/"); %>
+  <tr><td><%= data.dmg2_range %></td><td><%= d2[0] %></td><td><%= d2[1] %></td><td><%= d2[2] %></td></tr>
+<% } %>
+
+ <% if( data.dmg3 != "" ) { %>
+  <% const d3 = data.dmg3.split("/"); %>
+  <tr><td><%= data.dmg3_range %></td><td><%= d3[0] %></td><td><%= d3[1] %></td><td><%= d3[2] %></td></tr>
+<% } %>
+</table>
+  
+  <a href="/weapon/edit/<%= id %>">編集</a>
+  <a href="/weapon/delete/<%= id %>">削除</a>
+  <a href="/weapon">武器一覧に戻る</a>
+</body>
+</html>

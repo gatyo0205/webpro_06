@@ -92,17 +92,30 @@ app.get("/weapon", (req, res) => {
   res.render('weapon', {data: weapon} );
 });
 
-// Create_VALORANT（VALORANT新規登録フォームへ）
+// Create_VALORANT_AGENT（VALORANT_エージェント新規登録フォームへ）
 app.get("/agent/create", (req, res) => {
   res.redirect('/public/agent_new.html');
 });
 
-//Read_VALORANT(詳細表示_VALORANT)
+// Create_VALORANT_WEAPPN（VALORANT_武器新規登録フォームへ）
+app.get("/weapon/create", (req, res) => {
+  res.redirect('/public/weapon_new.html');
+});
+
+//Read_VALORANT_AGENT(詳細表示_VALORANT_エージェント)
 app.get("/agent/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = agent[ number ];
   res.render('agent_detail', {id: number, data: detail} );
+});
+
+//Read_VALORANT_WEAPON(詳細表示_VALORANT_武器)
+app.get("/weapon/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = weapon[ number ];
+  res.render('weapon_detail', {id: number, data: detail} );
 });
 
 // Create（新規登録フォームへ）
