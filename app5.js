@@ -97,7 +97,7 @@ app.get("/agent/create", (req, res) => {
   res.redirect('/public/agent_new.html');
 });
 
-// Create_VALORANT_WEAPPN（VALORANT_武器新規登録フォームへ）
+// Create_VALORANT_WEAPON（VALORANT_武器新規登録フォームへ）
 app.get("/weapon/create", (req, res) => {
   res.redirect('/public/weapon_new.html');
 });
@@ -155,7 +155,7 @@ app.post("/keiyo2", (req, res) => {
   res.render('keiyo2', {data: station2} );
 });
 
-// Create_VALORANT（登録処理）
+// Create_VALORANT_AGENT（登録処理:エージェント）
 app.post("/agent", (req, res) => {
   const id = agent.length + 1;
   const name = req.body.name;
@@ -182,6 +182,34 @@ app.post("/agent", (req, res) => {
   console.log( agent );
   res.redirect('/agent');
 });
+
+//Create_VALORANT_WEAPON（登録処理:武器）
+app.post("/weapon", (req, res) => {
+  const id = weapon.length + 1;
+  const name = req.body.name;
+  const type = req.body.type;
+  const price = Number( req.body.price );
+  const feature = req.body.feature;
+  const usage = req.body.usage;
+  const dmg1_range = req.body.dmg1_range;
+  const dmg1 = req.body.dmg1;
+  const dmg2_range = req.body.dmg2_range;
+  const dmg2 = req.body.dmg2;
+  const dmg3_range = req.body.dmg3_range;
+  const dmg3 = req.body.dmg3;
+  weapon.push( 
+    { id: id, name: name, type: type, price: price, feature: feature,  usage: usage, dmg1_range: dmg1_range, dmg1: dmg1,
+      dmg2_range: dmg2_range, dmg2: dmg2, dmg3_range: dmg3_range, dmg3: dmg3,
+  } );
+  console.log( weapon );
+  res.redirect('/weapon');
+});
+
+
+
+
+
+
 
 // Edit（編集フォーム）
 app.get("/keiyo2/edit/:number", (req, res) => {
