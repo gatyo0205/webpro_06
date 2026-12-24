@@ -205,12 +205,6 @@ app.post("/weapon", (req, res) => {
   res.redirect('/weapon');
 });
 
-
-
-
-
-
-
 // Edit（編集フォーム）
 app.get("/keiyo2/edit/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
@@ -219,12 +213,20 @@ app.get("/keiyo2/edit/:number", (req, res) => {
   res.render('keiyo2_edit', {id: number, data: detail} );
 });
 
-// Edit_VALORANT(編集フォーム)
+// Edit_VALORANT_AGENT(エージェント編集フォーム)
 app.get("/agent/edit/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = agent[ number ];
   res.render('agent_edit', {id: number, data: detail} );
+});
+
+// Edit_VALORANT_WEAPON(武器編集フォーム)
+app.get("/weapon/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = weapon[ number ];
+  res.render('weapon_edit', {id: number, data: detail} );
 });
 
 // Update（更新処理）
@@ -240,7 +242,7 @@ app.post("/keiyo2/update/:number", (req, res) => {
   res.redirect('/keiyo2' );
 });
 
-// Update_VALORANT(更新処理)
+// Update_VALORANT_AGENT(エージェント:更新処理)
 app.post("/agent/update/:number", (req, res) => {
   // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
@@ -262,6 +264,26 @@ app.post("/agent/update/:number", (req, res) => {
 
   console.log( agent );
   res.redirect('/agent' );
+});
+
+// Update_VALORANT_WEAPON(武器:更新処理)
+app.post("/weapon/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  weapon[req.params.number].name = req.body.name;
+  weapon[req.params.number].type = req.body.type;
+  weapon[req.params.number].price = Number( req.body.price );
+  weapon[req.params.number].feature = req.body.feature;
+  weapon[req.params.number].usage = req.body.usage;
+  weapon[req.params.number].dmg1_range = req.body.dmg1_range;
+  weapon[req.params.number].dmg1 = req.body.dmg1;
+  weapon[req.params.number].dmg2_range = req.body.dmg2_range;
+  weapon[req.params.number].dmg2 = req.body.dmg2;
+  weapon[req.params.number].dmg3_range = req.body.dmg3_range;
+  weapon[req.params.number].dmg3 = req.body.dmg3;
+
+  console.log( weapon );
+  res.redirect('/weapon' );
 });
 
 //Delete(VALORANT)

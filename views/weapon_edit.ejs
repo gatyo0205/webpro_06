@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title><%= data.name %>の編集</title>
+</head>
+<body>
+    <form action="/weapon/update/<%= id %>" method="POST">
+        <label for="name">名前</label>
+        <input type="text" name="name" id="name" value="<%= data.name %>" required><br>
+        <label for="type">種類</label>
+        <input type="text" name="type" id="type" value="<%= data.type %>" required><br>
+        <label for="price">価格</label>
+        <input type="number" name="price" id="price" value="<%= data.price %>" required><br>
+        <label for="feature">特徴</label>
+        <textarea name="feature" id="feature" required><%= data.feature %></textarea><br>
+        <label for="usage">おすすめの使い所</label>
+        <textarea name="usage" id="usage" required><%= data.usage %></textarea><br>
+        <label for="dmg1_range">距離帯1</label>
+        <input type="text" name="dmg1_range" id="dmg1_range" value="<%= data.dmg1_range %>" size="35" placeholder="例：0-15m（減衰なしは「全距離」）" required><br>
+        <label for="dmg1">距離帯1のダメージ（頭/胴/脚）</label>
+        <input type="text" name="dmg1" id="dmg1" value="<%= data.dmg1 %>" placeholder="例：156/39/33" required><br>
+        <label for="dmg2_range">距離帯2</label>
+        <input type="text" name="dmg2_range" id="dmg2_range" value="<%= data.dmg2_range %>" size="25" placeholder="距離減衰が無い場合は空欄"><br>
+        <label for="dmg2">距離帯2のダメージ（頭/胴/脚）</label>
+        <input type="text" name="dmg2" id="dmg2" value="<%= data.dmg2 %>" size="45" placeholder="例：140/35/29(距離減衰が無い場合は空欄)"><br>
+        <label for="dmg3_range">距離帯3</label>
+        <input type="text" name="dmg3_range" id="dmg3_range" value="<%= data.dmg3_range %>" size="25" placeholder="距離減衰が無い場合は空欄"><br>
+        <label for="dmg3">距離帯3のダメージ（頭/胴/脚）</label>
+        <input type="text" name="dmg3" id="dmg3" value="<%= data.dmg3 %>" size="45" placeholder="例：124/31/26(距離減衰が無い場合は空欄)"><br>
+         <input type="submit" value="更新">
+    </form>
+    <a href="/weapon">武器一覧に戻る</a>
+</body>
+</html>
