@@ -159,6 +159,14 @@ app.get("/keiyo2/edit/:number", (req, res) => {
   res.render('keiyo2_edit', {id: number, data: detail} );
 });
 
+// Edit_VALORANT(編集フォーム)
+app.get("/agent/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = agent[ number ];
+  res.render('agent_edit', {id: number, data: detail} );
+});
+
 // Update（更新処理）
 app.post("/keiyo2/update/:number", (req, res) => {
   // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
@@ -171,6 +179,34 @@ app.post("/keiyo2/update/:number", (req, res) => {
   console.log( station2 );
   res.redirect('/keiyo2' );
 });
+
+// Update_VALORANT(更新処理)
+app.post("/agent/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  agent[req.params.number].name = req.body.name;
+  agent[req.params.number].feature = req.body.feature;
+  agent[req.params.number].role = req.body.role;
+  agent[req.params.number].country = req.body.country;
+  agent[req.params.number].c_name = req.body.c_name;
+  agent[req.params.number].c_desc = req.body.c_desc;
+  agent[req.params.number].q_name = req.body.q_name;
+  agent[req.params.number].q_desc = req.body.q_desc;
+  agent[req.params.number].e_name = req.body.e_name;
+  agent[req.params.number].e_desc = req.body.e_desc;
+  agent[req.params.number].x_name = req.body.x_name;
+  agent[req.params.number].x_desc = req.body.x_desc;
+  agent[req.params.number].passive_name = req.body.passive_name;
+  agent[req.params.number].passive_desc = req.body.passive_desc;
+  agent[req.params.number].release = req.body.release;
+
+  console.log( agent );
+  res.redirect('/agent' );
+});
+
+
+
+
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
