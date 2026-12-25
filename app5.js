@@ -291,6 +291,14 @@ app.get("/weapon/edit/:number", (req, res) => {
   res.render('weapon_edit', {id: number, data: detail} );
 });
 
+// Edit_VALORANT_MAP(マップ編集フォーム)
+app.get("/map/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = map[ number ];
+  res.render('map_edit', {id: number, data: detail} );
+});
+
 // Update（更新処理）
 app.post("/keiyo2/update/:number", (req, res) => {
   // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
@@ -348,6 +356,22 @@ app.post("/weapon/update/:number", (req, res) => {
   res.redirect('/weapon' );
 });
 
+// Update_VALORANT_MAP(マップ:更新処理)
+app.post("/map/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  map[req.params.number].name = req.body.name;
+  map[req.params.number].feature = req.body.feature;
+  map[req.params.number].gimmick = req.body.gimmick;
+  map[req.params.number].location = req.body.location;
+  map[req.params.number].agents = req.body.agents;
+  map[req.params.number].release = req.body.release;
+  map[req.params.number].sites = req.body.sites;
+
+  console.log( map );
+  res.redirect('/map' );
+});
+
 //Delete_AGENT(VALORANT_エージェント)
 app.get("/agent/delete/:number", (req, res) => {
   // 本来は削除の確認ページを表示する
@@ -364,6 +388,15 @@ app.get("/weapon/delete/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   weapon.splice( req.params.number, 1 );
   res.redirect('/weapon' );
+});
+
+//Delete_MAP(VALORANT_マップ)
+app.get("/map/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  map.splice( req.params.number, 1 );
+  res.redirect('/map' );
 });
 
 app.get("/hello1", (req, res) => {

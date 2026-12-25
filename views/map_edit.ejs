@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title><%= data.name %>の編集</title>
+</head>
+<body>
+    <form action="/map/update/<%= id %>" method="POST">
+        <label for="name">名前</label>
+        <input type="text" name="name" id="name" value="<%= data.name %>" required><br>
+        <label for="feature">特徴</label>
+        <textarea name="feature" id="feature" required><%= data.feature %></textarea><br>
+        <label for="gimmick">ギミック</label>
+        <textarea name="gimmick" id="gimmick" placeholder="なければ空欄"><%= data.gimmick %></textarea><br>
+        <label for="location">舞台</label>
+        <input type="text" name="location" id="location" value="<%= data.location %>" required><br>
+        <label for="agents">おすすめエージェント</label>
+        <textarea name="agents" id="agents" cols= "50" placeholder="例：ジェット，セージ（全角カンマ区切り）" required><%= data.agents %></textarea><br>
+        <label for="release">実装時期</label>
+        <input type="text" name="release" id="release" placeholder="例：2020-06" value="<%= data.release %>" required><br>
+        <label for="sites">サイト</label>
+        <input type="text" name="sites" id="sites" size= "35" placeholder="例：A,B（半角カンマ区切り）" value="<%= data.sites %>" required><br>
+         <input type="submit" value="更新">
+    </form>
+    <a href="/map">マップ一覧に戻る</a>
+</body>
+</html>
