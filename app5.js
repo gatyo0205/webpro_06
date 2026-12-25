@@ -249,6 +249,24 @@ app.post("/weapon", (req, res) => {
   res.redirect('/weapon');
 });
 
+//Create_VALORANT_MAP（登録処理:マップ）
+app.post("/map", (req, res) => {
+  const id = map.length + 1;
+  const name = req.body.name;
+  const feature = req.body.feature;
+  const gimmick = req.body.gimmick;
+  const location = req.body.location;
+  const agents = req.body.agents;
+  const release = req.body.release;
+  const sites = req.body.sites;
+  map.push( 
+    { id: id, name: name, feature: feature, gimmick: gimmick , location: location , agents: agents , release: release , 
+      sites: sites ,
+  } );
+  console.log( map );
+  res.redirect('/map');
+});
+
 // Edit（編集フォーム）
 app.get("/keiyo2/edit/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
